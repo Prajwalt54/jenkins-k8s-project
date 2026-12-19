@@ -23,7 +23,7 @@ pipeline {
                     passwordVariable: 'DOCKER_PASS'
                 )]) {
                     sh '''
-                        docker login -u "$DOCKER_USER" --password-stdin <<< "$DOCKER_PASS"
+                        printf '%s' "$DOCKER_PASS" | docker login -u "$DOCKER_USER" --password-stdin
                         docker tag jenkins-k8s-app:v1 "$DOCKER_USER/jenkins-k8s-app:v1"
                         docker push "$DOCKER_USER/jenkins-k8s-app:v1"
                     '''
